@@ -21,15 +21,15 @@ export const registerUser = async (req, res) => {
 			avatar: avatar || null,
 		});
 
-		// //Create user response object
-		// const userResponse = {
-		// 	_id: newUser._id,
-		// 	username: newUser.username,
-		// 	email: newUser.email,
-		// 	avatar: newUser.avatar,
-		// 	createdAt: newUser.createdAt,
-		// 	updatedAt: newUser.updatedAt,
-		// }; //for testing only
+		//Create user response object
+		const userResponse = {
+			_id: newUser._id,
+			username: newUser.username,
+			email: newUser.email,
+			avatar: newUser.avatar,
+			createdAt: newUser.createdAt,
+			updatedAt: newUser.updatedAt,
+		};
 
 		res
 			.status(201)
@@ -68,7 +68,7 @@ export const loginUser = async (req, res) => {
 				isAdmin: false,
 			},
 			process.env.JWT_SECRET_KEY,
-			{ expiresIn: age }
+			{ expiresIn: age },
 		);
 
 		// Create user info object
